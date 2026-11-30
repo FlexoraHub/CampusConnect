@@ -175,12 +175,25 @@
         const detailsContainer = document.getElementById("eventDetails");
         let selectedEvent = null;
 
+        function formatReadableDate(rawDate) {
+            if (!rawDate) return "";
+            if (!String(rawDate).includes("T") && !String(rawDate).includes("-")) return rawDate;
+            const d = new Date(rawDate);
+            if (isNaN(d.getTime())) return rawDate;
+            return d.toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            });
+        }
+
         async function loadEventDetails() {
             const events = await fetchLiveEvents();
             selectedEvent = events.find(event => String(event.id) === String(eventId));
 
             if (selectedEvent) {
                 document.title = `${selectedEvent.Title} | CampusConnect`;
+                const hasFormLink = selectedEvent.FormLink && String(selectedEvent.FormLink).trim() !== "";
 
                 detailsContainer.innerHTML = `
                     <div class="event-details-card">
@@ -213,7 +226,7 @@
 
                             <div class="info-item">
                                 <strong>📅 Event Date</strong>
-                                ${selectedEvent.Date}
+                                ${formatReadableDate(selectedEvent.Date)}
                             </div>
 
                             <div class="info-item">
@@ -227,7 +240,7 @@
                             </div>
 
                             <button class="register-btn" id="openRegBtn" onclick="showRegForm()">
-                                Register Now
+                                ${hasFormLink ? "Register via Google Form ↗" : "Register Now"}
                             </button>
 
                             <div class="reg-form-box" id="regFormBox" hidden>
@@ -260,6 +273,10 @@
         }
 
         function showRegForm() {
+            if (selectedEvent && selectedEvent.FormLink && String(selectedEvent.FormLink).trim() !== "") {
+                window.open(String(selectedEvent.FormLink).trim(), "_blank", "noopener,noreferrer");
+                return;
+            }
             document.getElementById("openRegBtn").hidden = true;
             document.getElementById("regFormBox").hidden = false;
         }
