@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect | Discover Campus Events</title>
+
+    <meta name="description" content="Discover workshops, technical events, hackathons and college events with CampusConnect.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">C</span>
+                Campus<span>Connect</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#events">Explore Events</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#" class="login-btn">Login</a>
+                <a href="#" class="register-btn">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <span class="hero-tag">
+                    ✦ Discover What's Happening
+                </span>
+
+                <h1>
+                    Discover Events.<br>
+                    <span>Connect Beyond Campus.</span>
+                </h1>
+
+                <p>
+                    Explore workshops, hackathons, symposiums and
+                    exciting events happening across colleges.
+                    Find your next opportunity with CampusConnect.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#events" class="primary-btn">
+                        Explore Events →
+                    </a>
+
+                    <a href="#about" class="secondary-btn">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>100+</h3>
+                        <p>Events</p>
+                    </div>
+
+                    <div>
+                        <h3>50+</h3>
+                        <p>Colleges</p>
+                    </div>
+
+                    <div>
+                        <h3>1K+</h3>
+                        <p>Students</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900"
+                        alt="College event and conference">
+                    
+                    <div class="floating-card">
+                        <span>✦</span>
+                        <div>
+                            <strong>Explore Opportunities</strong>
+                            <small>Your next experience starts here</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY SECTION -->
+    <section class="categories section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-tag">CATEGORIES</span>
+                <h2>Explore by Interest</h2>
+                <p>Find events that match your passion.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card active" data-category="All">
+                    <span>🌐</span>
+                    <strong>All Events</strong>
+                </button>
+
+                <button class="category-card" data-category="Technical">
+                    <span>💻</span>
+                    <strong>Technical</strong>
+                </button>
+
+                <button class="category-card" data-category="Workshop">
+                    <span>🛠️</span>
+                    <strong>Workshops</strong>
+                </button>
+
+                <button class="category-card" data-category="Hackathon">
+                    <span>🚀</span>
+                    <strong>Hackathons</strong>
+                </button>
+
+                <button class="category-card" data-category="Cultural">
+                    <span>🎭</span>
+                    <strong>Cultural</strong>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS SECTION -->
+    <section class="events-section section-padding" id="events">
+
+        <div class="container">
+
+            <div class="events-heading">
+
+                <div class="section-heading">
+                    <span class="section-tag">DISCOVER</span>
+                    <h2>Upcoming Events</h2>
+                    <p>Discover what's happening around you.</p>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="eventSearch"
+                        placeholder="Search events...">
+                </div>
+
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will load using JavaScript -->
+            </div>
+
+            <p class="no-events" id="noEvents" hidden>
+                No events found. Try another search.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section" id="about">
+
+        <div class="container cta-content">
+
+            <span class="section-tag">FOR EVENT ORGANIZERS</span>
+
+            <h2>Have an Event to Promote?</h2>
+
+            <p>
+                Bring your college events to a wider audience.
+                Connect with students and share opportunities.
+            </p>
+
+            <a href="mailto:campusconnect@example.com"
+               class="cta-btn">
+                Promote Your Event →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="#" class="logo footer-logo">
+                <span class="logo-icon">C</span>
+                Campus<span>Connect</span>
+            </a>
+
+            <p>
+                Connecting students with opportunities.
+            </p>
+
+            <small>
+                © 2026 CampusConnect. Prototype Version.
+            </small>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/events.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
