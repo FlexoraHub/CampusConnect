@@ -1,4 +1,3 @@
-
 // CAMPUSCONNECT - MAIN APPLICATION
 
 const eventsGrid = document.getElementById("eventsGrid");
@@ -55,8 +54,8 @@ function displayEvents(data) {
                         ${event.price}
                     </span>
 
-                    <a href="#" data-event-id="${event.id}">
-                        View Details
+                    <a href="event-details.html?id=${event.id}" class="event-link">
+                        View Details →
                     </a>
 
                 </div>
