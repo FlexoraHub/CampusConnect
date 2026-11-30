@@ -55,10 +55,8 @@ function displayEvents(data) {
                         ${event.price}
                     </span>
 
-                    <a href="#"
-                       class="event-link"
-                       data-event-id="${event.id}">
-                       View Details →
+                    <a href="#" data-event-id="${event.id}">
+                        View Details
                     </a>
 
                 </div>
