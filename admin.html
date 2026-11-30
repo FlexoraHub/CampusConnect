@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-wrapper {
+            background: var(--background);
+            min-height: 82vh;
+            padding: 50px 0;
+        }
+        .login-card {
+            max-width: 420px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 30px rgba(16, 29, 54, 0.06);
+        }
+        .login-card h2 {
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .login-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+        .admin-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+        .admin-input:focus {
+            border-color: var(--blue);
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .panel-card {
+            background: var(--white);
+            padding: 26px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .panel-card h3 {
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-size: 19px;
+        }
+        .admin-event-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .admin-event-item:last-child {
+            border-bottom: none;
+        }
+        .delete-btn {
+            background: #FEE2E2;
+            color: #B91C1C;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            background: #FCA5A5;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        @media (max-width: 850px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">C</span>
+                Campus<span>Connect</span>
+            </a>
+
+            <div class="nav-actions" style="display: flex;">
+                <a href="index.html" class="secondary-btn" style="padding: 9px 16px; font-size: 13px;">← View Live Site</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-wrapper">
+        <div class="container">
+
+            <!-- LOGIN SECTION -->
+            <div class="login-card" id="loginSection">
+                <span class="section-tag">ADMIN ACCESS</span>
+                <h2>Organizer Login</h2>
+                <p>Enter admin password to manage CampusConnect events.</p>
+
+                <form id="adminLoginForm">
+                    <input type="password" id="adminPass" class="admin-input" placeholder="Enter Password (admin123)" required>
+                    <button type="submit" class="primary-btn" style="width: 100%; border: none; cursor: pointer; font-weight: 700;">
+                        Login to Dashboard →
+                    </button>
+                </form>
+                <p id="loginError" style="color: #DC2626; font-size: 13px; margin-top: 12px;" hidden>
+                    Incorrect password! Try again.
+                </p>
+            </div>
+
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboardSection" hidden>
+                <div class="top-bar">
+                    <div>
+                        <span class="section-tag">DASHBOARD</span>
+                        <h2 style="color: var(--navy); font-size: 28px;">Manage Events</h2>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="resetDefaultEvents()" class="secondary-btn" style="padding: 10px 16px; font-size: 13px; cursor: pointer;">
+                            Reset Sample Data
+                        </button>
+                        <button onclick="logoutAdmin()" class="delete-btn" style="padding: 10px 16px; font-size: 13px;">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- ADD NEW EVENT FORM -->
+                    <div class="panel-card">
+                        <h3>+ Add New Event</h3>
+                        <form id="addEventForm">
+                            <input type="text" id="evTitle" class="admin-input" placeholder="Event Title (e.g. AI Workshop)" required>
+                            
+                            <select id="evCategory" class="admin-input" required>
+                                <option value="">Select Category</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Hackathon">Hackathon</option>
+                                <option value="Cultural">Cultural</option>
+                            </select>
+
+                            <input type="text" id="evCollege" class="admin-input" placeholder="College Name" required>
+                            <input type="text" id="evDate" class="admin-input" placeholder="Date (e.g. January 10, 2027)" required>
+                            <input type="text" id="evPrice" class="admin-input" placeholder="Fee (e.g. Free or ₹200)" required>
+                            <input type="url" id="evImage" class="admin-input" placeholder="Banner Image URL (optional)">
+
+                            <button type="submit" class="primary-btn" style="width: 100%; border: none; cursor: pointer; font-weight: 700;">
+                                Publish Event →
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- CURRENT EVENTS LIST -->
+                    <div class="panel-card">
+                        <h3>Active Events (<span id="eventCount">0</span>)</h3>
+                        <div id="adminEventsList"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/events.js"></script>
+    <script>
+        const ADMIN_PASSWORD = "admin123";
+        const loginSection = document.getElementById("loginSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+
+        // Check existing session
+        if (sessionStorage.getItem("ccAdminAuth") === "true") {
+            showDashboard();
+        }
+
+        document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const pass = document.getElementById("adminPass").value;
+            if (pass === ADMIN_PASSWORD) {
+                sessionStorage.setItem("ccAdminAuth", "true");
+                document.getElementById("loginError").hidden = true;
+                showDashboard();
+            } else {
+                document.getElementById("loginError").hidden = false;
+            }
+        });
+
+        function showDashboard() {
+            loginSection.hidden = true;
+            dashboardSection.hidden = false;
+            renderAdminEvents();
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem("ccAdminAuth");
+            location.reload();
+        }
+
+        function renderAdminEvents() {
+            const list = document.getElementById("adminEventsList");
+            const currentEvents = getAllEvents();
+            document.getElementById("eventCount").textContent = currentEvents.length;
+            list.innerHTML = "";
+
+            currentEvents.forEach(ev => {
+                const row = document.createElement("div");
+                row.className = "admin-event-item";
+                row.innerHTML = `
+                    <div>
+                        <strong style="color: var(--navy); font-size: 15px;">${ev.title}</strong>
+                        <p style="color: var(--muted); font-size: 12px; margin-top: 3px;">
+                            ${ev.category} • ${ev.college} • ${ev.date}
+                        </p>
+                    </div>
+                    <button class="delete-btn" onclick="deleteEvent(${ev.id})">Delete</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        document.getElementById("addEventForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const currentEvents = getAllEvents();
+            const defaultImg = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700";
+
+            const newEvent = {
+                id: Date.now(),
+                title: document.getElementById("evTitle").value.trim(),
+                category: document.getElementById("evCategory").value,
+                college: document.getElementById("evCollege").value.trim(),
+                date: document.getElementById("evDate").value.trim(),
+                price: document.getElementById("evPrice").value.trim(),
+                image: document.getElementById("evImage").value.trim() || defaultImg
+            };
+
+            currentEvents.unshift(newEvent);
+            localStorage.setItem("cc_events", JSON.stringify(currentEvents));
+            e.target.reset();
+            renderAdminEvents();
+            alert("Event published! Check Home Page.");
+        });
+
+        function deleteEvent(id) {
+            if (!confirm("Delete this event?")) return;
+            const updated = getAllEvents().filter(ev => ev.id !== id);
+            localStorage.setItem("cc_events", JSON.stringify(updated));
+            renderAdminEvents();
+        }
+
+        function resetDefaultEvents() {
+            localStorage.removeItem("cc_events");
+            renderAdminEvents();
+            alert("Sample events restored!");
+        }
+    </script>
+</body>
+</html>
