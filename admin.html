@@ -9,107 +9,34 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
-        .admin-wrapper {
-            background: var(--background);
-            min-height: 82vh;
-            padding: 50px 0;
-        }
-        .login-card {
-            max-width: 420px;
-            margin: 40px auto;
-            background: var(--white);
-            padding: 32px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            box-shadow: 0 12px 30px rgba(16, 29, 54, 0.06);
-        }
-        .login-card h2 {
-            color: var(--navy);
-            margin-bottom: 8px;
-        }
-        .login-card p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
-        .admin-input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 14px;
-            margin-bottom: 14px;
-            outline: none;
-        }
-        .admin-input:focus {
-            border-color: var(--blue);
-        }
-        .admin-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 28px;
-            align-items: start;
-        }
-        .panel-card {
-            background: var(--white);
-            padding: 26px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-        }
-        .panel-card h3 {
-            color: var(--navy);
-            margin-bottom: 18px;
-            font-size: 19px;
-        }
-        .admin-event-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .admin-event-item:last-child {
-            border-bottom: none;
-        }
-        .delete-btn {
-            background: #FEE2E2;
-            color: #B91C1C;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .delete-btn:hover {
-            background: #FCA5A5;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        @media (max-width: 850px) {
-            .admin-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        .admin-wrapper { background: var(--background); min-height: 82vh; padding: 50px 0; }
+        .login-card { max-width: 420px; margin: 40px auto; background: var(--white); padding: 32px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(16, 29, 54, 0.06); }
+        .login-card h2 { color: var(--navy); margin-bottom: 8px; }
+        .login-card p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+        .admin-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; margin-bottom: 14px; outline: none; }
+        .admin-input:focus { border-color: var(--blue); }
+        .admin-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: start; margin-bottom: 30px; }
+        .panel-card { background: var(--white); padding: 26px; border-radius: 16px; border: 1px solid var(--border); }
+        .panel-card h3 { color: var(--navy); margin-bottom: 18px; font-size: 19px; }
+        .admin-event-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+        .admin-event-item:last-child { border-bottom: none; }
+        .delete-btn { background: #FEE2E2; color: #B91C1C; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .delete-btn:hover { background: #FCA5A5; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .reg-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        .reg-table th, .reg-table td { padding: 12px; border-bottom: 1px solid var(--border); }
+        .reg-table th { background: var(--background); color: var(--navy); font-weight: 700; }
+        @media (max-width: 850px) { .admin-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <header class="navbar">
         <div class="container nav-content">
             <a href="index.html" class="logo">
                 <span class="logo-icon">C</span>
                 Campus<span>Connect</span>
             </a>
-
             <div class="nav-actions" style="display: flex;">
                 <a href="index.html" class="secondary-btn" style="padding: 9px 16px; font-size: 13px;">← View Live Site</a>
             </div>
@@ -124,7 +51,6 @@
                 <span class="section-tag">ADMIN ACCESS</span>
                 <h2>Organizer Login</h2>
                 <p>Enter admin password to manage CampusConnect events.</p>
-
                 <form id="adminLoginForm">
                     <input type="password" id="adminPass" class="admin-input" placeholder="Enter Password (admin123)" required>
                     <button type="submit" class="primary-btn" style="width: 100%; border: none; cursor: pointer; font-weight: 700;">
@@ -140,17 +66,12 @@
             <div id="dashboardSection" hidden>
                 <div class="top-bar">
                     <div>
-                        <span class="section-tag">DASHBOARD</span>
+                        <span class="section-tag">GOOGLE SHEETS SYNCED</span>
                         <h2 style="color: var(--navy); font-size: 28px;">Manage Events</h2>
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button onclick="resetDefaultEvents()" class="secondary-btn" style="padding: 10px 16px; font-size: 13px; cursor: pointer;">
-                            Reset Sample Data
-                        </button>
-                        <button onclick="logoutAdmin()" class="delete-btn" style="padding: 10px 16px; font-size: 13px;">
-                            Logout
-                        </button>
-                    </div>
+                    <button onclick="logoutAdmin()" class="delete-btn" style="padding: 10px 16px; font-size: 13px;">
+                        Logout
+                    </button>
                 </div>
 
                 <div class="admin-grid">
@@ -159,7 +80,6 @@
                         <h3>+ Add New Event</h3>
                         <form id="addEventForm">
                             <input type="text" id="evTitle" class="admin-input" placeholder="Event Title (e.g. AI Workshop)" required>
-                            
                             <select id="evCategory" class="admin-input" required>
                                 <option value="">Select Category</option>
                                 <option value="Technical">Technical</option>
@@ -167,23 +87,41 @@
                                 <option value="Hackathon">Hackathon</option>
                                 <option value="Cultural">Cultural</option>
                             </select>
-
                             <input type="text" id="evCollege" class="admin-input" placeholder="College Name" required>
                             <input type="text" id="evDate" class="admin-input" placeholder="Date (e.g. January 10, 2027)" required>
                             <input type="text" id="evPrice" class="admin-input" placeholder="Fee (e.g. Free or ₹200)" required>
                             <input type="url" id="evImage" class="admin-input" placeholder="Banner Image URL (optional)">
 
-                            <button type="submit" class="primary-btn" style="width: 100%; border: none; cursor: pointer; font-weight: 700;">
-                                Publish Event →
+                            <button type="submit" id="publishBtn" class="primary-btn" style="width: 100%; border: none; cursor: pointer; font-weight: 700;">
+                                Publish to Google Sheet →
                             </button>
                         </form>
                     </div>
 
                     <!-- CURRENT EVENTS LIST -->
                     <div class="panel-card">
-                        <h3>Active Events (<span id="eventCount">0</span>)</h3>
-                        <div id="adminEventsList"></div>
+                        <h3>Live Events (<span id="eventCount">0</span>)</h3>
+                        <div id="adminEventsList">Loading...</div>
                     </div>
+                </div>
+
+                <!-- STUDENT REGISTRATIONS TABLE -->
+                <div class="panel-card" style="overflow-x: auto;">
+                    <h3>Student Registrations (<span id="regCount">0</span>)</h3>
+                    <table class="reg-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Student Name</th>
+                                <th>College</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regTableBody">
+                            <tr><td colspan="5" style="color: var(--muted);">Loading registrations...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -196,7 +134,6 @@
         const loginSection = document.getElementById("loginSection");
         const dashboardSection = document.getElementById("dashboardSection");
 
-        // Check existing session
         if (sessionStorage.getItem("ccAdminAuth") === "true") {
             showDashboard();
         }
@@ -217,6 +154,7 @@
             loginSection.hidden = true;
             dashboardSection.hidden = false;
             renderAdminEvents();
+            renderRegistrations();
         }
 
         function logoutAdmin() {
@@ -224,9 +162,10 @@
             location.reload();
         }
 
-        function renderAdminEvents() {
+        async function renderAdminEvents() {
             const list = document.getElementById("adminEventsList");
-            const currentEvents = getAllEvents();
+            list.innerHTML = "<p style='color:var(--muted);'>Fetching from Google Sheets...</p>";
+            const currentEvents = await fetchLiveEvents();
             document.getElementById("eventCount").textContent = currentEvents.length;
             list.innerHTML = "";
 
@@ -235,50 +174,96 @@
                 row.className = "admin-event-item";
                 row.innerHTML = `
                     <div>
-                        <strong style="color: var(--navy); font-size: 15px;">${ev.title}</strong>
+                        <strong style="color: var(--navy); font-size: 15px;">${ev.Title}</strong>
                         <p style="color: var(--muted); font-size: 12px; margin-top: 3px;">
-                            ${ev.category} • ${ev.college} • ${ev.date}
+                            ${ev.Category} • ${ev.College} • ${ev.Date}
                         </p>
                     </div>
-                    <button class="delete-btn" onclick="deleteEvent(${ev.id})">Delete</button>
+                    <button class="delete-btn" onclick="deleteEvent('${ev.id}')">Delete</button>
                 `;
                 list.appendChild(row);
             });
         }
 
-        document.getElementById("addEventForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const currentEvents = getAllEvents();
-            const defaultImg = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700";
+        async function renderRegistrations() {
+            const tbody = document.getElementById("regTableBody");
+            try {
+                const res = await fetch(`${API_URL}?type=registrations`);
+                const regs = await res.json();
+                document.getElementById("regCount").textContent = regs.length;
 
-            const newEvent = {
-                id: Date.now(),
-                title: document.getElementById("evTitle").value.trim(),
-                category: document.getElementById("evCategory").value,
-                college: document.getElementById("evCollege").value.trim(),
-                date: document.getElementById("evDate").value.trim(),
-                price: document.getElementById("evPrice").value.trim(),
-                image: document.getElementById("evImage").value.trim() || defaultImg
-            };
+                if (!Array.isArray(regs) || regs.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='5' style='color:var(--muted);'>No student registrations yet.</td></tr>";
+                    return;
+                }
 
-            currentEvents.unshift(newEvent);
-            localStorage.setItem("cc_events", JSON.stringify(currentEvents));
-            e.target.reset();
-            renderAdminEvents();
-            alert("Event published! Check Home Page.");
-        });
-
-        function deleteEvent(id) {
-            if (!confirm("Delete this event?")) return;
-            const updated = getAllEvents().filter(ev => ev.id !== id);
-            localStorage.setItem("cc_events", JSON.stringify(updated));
-            renderAdminEvents();
+                tbody.innerHTML = regs.map(r => `
+                    <tr>
+                        <td><strong>${r.EventTitle || "-"}</strong></td>
+                        <td>${r.StudentName || "-"}</td>
+                        <td>${r.College || "-"}</td>
+                        <td>${r.Email || "-"}</td>
+                        <td>${r.Phone || "-"}</td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = "<tr><td colspan='5' style='color:#DC2626;'>Could not load registrations.</td></tr>";
+            }
         }
 
-        function resetDefaultEvents() {
-            localStorage.removeItem("cc_events");
-            renderAdminEvents();
-            alert("Sample events restored!");
+        document.getElementById("addEventForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("publishBtn");
+            btn.disabled = true;
+            btn.textContent = "Publishing...";
+
+            const defaultImg = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700";
+            const payload = {
+                action: "addEvent",
+                password: ADMIN_PASSWORD,
+                Title: document.getElementById("evTitle").value.trim(),
+                Category: document.getElementById("evCategory").value,
+                College: document.getElementById("evCollege").value.trim(),
+                Date: document.getElementById("evDate").value.trim(),
+                Price: document.getElementById("evPrice").value.trim(),
+                Image: document.getElementById("evImage").value.trim() || defaultImg
+            };
+
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain" },
+                    body: JSON.stringify(payload)
+                });
+                e.target.reset();
+                alert("Event published to Google Sheet!");
+                setTimeout(renderAdminEvents, 1500);
+            } catch (err) {
+                alert("Error adding event.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Publish to Google Sheet →";
+            }
+        });
+
+        async function deleteEvent(id) {
+            if (!confirm("Delete this event from Google Sheet?")) return;
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain" },
+                    body: JSON.stringify({
+                        action: "deleteEvent",
+                        password: ADMIN_PASSWORD,
+                        id: id
+                    })
+                });
+                setTimeout(renderAdminEvents, 1500);
+            } catch (err) {
+                alert("Error deleting event.");
+            }
         }
     </script>
 </body>
