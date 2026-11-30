@@ -90,6 +90,11 @@
             background: #10377f;
         }
 
+        .register-btn:disabled {
+            background: #98a2b3;
+            cursor: not-allowed;
+        }
+
         /* Registration Form Styles */
         .reg-form-box {
             margin-top: 25px;
@@ -167,87 +172,91 @@
 
     <script>
         const eventId = new URLSearchParams(window.location.search).get("id");
-        const selectedEvent = events.find(event => String(event.id) === eventId);
-
         const detailsContainer = document.getElementById("eventDetails");
+        let selectedEvent = null;
 
-        if (selectedEvent) {
-            document.title = `${selectedEvent.title} | CampusConnect`;
+        async function loadEventDetails() {
+            const events = await fetchLiveEvents();
+            selectedEvent = events.find(event => String(event.id) === String(eventId));
 
-            detailsContainer.innerHTML = `
-                <div class="event-details-card">
+            if (selectedEvent) {
+                document.title = `${selectedEvent.Title} | CampusConnect`;
 
-                    <div>
-                        <img
-                            src="${selectedEvent.image}"
-                            alt="${selectedEvent.title}"
-                            class="event-poster"
-                        >
+                detailsContainer.innerHTML = `
+                    <div class="event-details-card">
+
+                        <div>
+                            <img
+                                src="${selectedEvent.Image}"
+                                alt="${selectedEvent.Title}"
+                                class="event-poster"
+                            >
+                        </div>
+
+                        <div class="event-info">
+                            <span class="event-category">
+                                ${selectedEvent.Category}
+                            </span>
+
+                            <h1>${selectedEvent.Title}</h1>
+
+                            <p class="event-description">
+                                Explore this exciting event through CampusConnect.
+                                Get more information about the event and stay updated
+                                with upcoming college activities.
+                            </p>
+
+                            <div class="info-item">
+                                <strong>🏫 Organised By</strong>
+                                ${selectedEvent.College}
+                            </div>
+
+                            <div class="info-item">
+                                <strong>📅 Event Date</strong>
+                                ${selectedEvent.Date}
+                            </div>
+
+                            <div class="info-item">
+                                <strong>💰 Registration Fee</strong>
+                                ${selectedEvent.Price}
+                            </div>
+
+                            <div class="info-item">
+                                <strong>📍 Venue</strong>
+                                ${selectedEvent.College}
+                            </div>
+
+                            <button class="register-btn" id="openRegBtn" onclick="showRegForm()">
+                                Register Now
+                            </button>
+
+                            <div class="reg-form-box" id="regFormBox" hidden>
+                                <h3>Student Registration</h3>
+                                <form class="reg-form" onsubmit="submitRegistration(event)">
+                                    <input type="text" id="stuName" placeholder="Full Name" required>
+                                    <input type="email" id="stuEmail" placeholder="Email Address" required>
+                                    <input type="text" id="stuCollege" placeholder="College Name" required>
+                                    <input type="tel" id="stuPhone" placeholder="WhatsApp Number" required>
+                                    <button type="submit" id="submitRegBtn" class="register-btn" style="margin-top: 6px;">
+                                        Confirm Seat →
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="success-msg" id="successMsg" hidden></div>
+                        </div>
+
                     </div>
-
-                    <div class="event-info">
-                        <span class="event-category">
-                            ${selectedEvent.category}
-                        </span>
-
-                        <h1>${selectedEvent.title}</h1>
-
-                        <p class="event-description">
-                            Explore this exciting event through CampusConnect.
-                            Get more information about the event and stay updated
-                            with upcoming college activities.
-                        </p>
-
-                        <div class="info-item">
-                            <strong>🏫 Organised By</strong>
-                            ${selectedEvent.college}
-                        </div>
-
-                        <div class="info-item">
-                            <strong>📅 Event Date</strong>
-                            ${selectedEvent.date}
-                        </div>
-
-                        <div class="info-item">
-                            <strong>💰 Registration Fee</strong>
-                            ${selectedEvent.price}
-                        </div>
-
-                        <div class="info-item">
-                            <strong>📍 Venue</strong>
-                            ${selectedEvent.college}
-                        </div>
-
-                        <button class="register-btn" id="openRegBtn" onclick="showRegForm()">
-                            Register Now
-                        </button>
-
-                        <div class="reg-form-box" id="regFormBox" hidden>
-                            <h3>Student Registration</h3>
-                            <form class="reg-form" onsubmit="submitRegistration(event)">
-                                <input type="text" id="stuName" placeholder="Full Name" required>
-                                <input type="email" id="stuEmail" placeholder="Email Address" required>
-                                <input type="text" id="stuCollege" placeholder="College Name" required>
-                                <input type="tel" id="stuPhone" placeholder="WhatsApp Number" required>
-                                <button type="submit" class="register-btn" style="margin-top: 6px;">
-                                    Confirm Seat →
-                                </button>
-                            </form>
-                        </div>
-
-                        <div class="success-msg" id="successMsg" hidden></div>
+                `;
+            } else {
+                detailsContainer.innerHTML = `
+                    <div class="not-found">
+                        <h2>Event Not Found</h2>
+                        <p>The event you're looking for may not exist.</p>
+                        <a href="index.html">Go Back to Home</a>
                     </div>
-
-                </div>
-            `;
-        } else {
-            detailsContainer.innerHTML = `
-                <div class="not-found">
-                    <h2>Event Not Found</h2>
-                    <p>The event you're looking for may not exist.</p>
-                    <a href="index.html">Go Back to Home</a>
-                </div>
-            `;
+                `;
+            }
         }
 
         function showRegForm() {
@@ -255,19 +264,45 @@
             document.getElementById("regFormBox").hidden = false;
         }
 
-        function submitRegistration(e) {
+        async function submitRegistration(e) {
             e.preventDefault();
-            const name = document.getElementById("stuName").value.trim();
-            const college = document.getElementById("stuCollege").value.trim();
+            const submitBtn = document.getElementById("submitRegBtn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
 
-            document.getElementById("regFormBox").hidden = true;
-            const successBox = document.getElementById("successMsg");
-            successBox.hidden = false;
-            successBox.innerHTML = `
-                <strong>✅ Registration Confirmed!</strong><br>
-                Thank you <b>${name}</b> (${college}). Your registration for <b>${selectedEvent.title}</b> has been recorded.
-            `;
+            const payload = {
+                action: "register",
+                EventId: selectedEvent.id,
+                EventTitle: selectedEvent.Title,
+                StudentName: document.getElementById("stuName").value.trim(),
+                Email: document.getElementById("stuEmail").value.trim(),
+                College: document.getElementById("stuCollege").value.trim(),
+                Phone: document.getElementById("stuPhone").value.trim()
+            };
+
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain" },
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById("regFormBox").hidden = true;
+                const successBox = document.getElementById("successMsg");
+                successBox.hidden = false;
+                successBox.innerHTML = `
+                    <strong>✅ Registration Confirmed!</strong><br>
+                    Thank you <b>${payload.StudentName}</b> (${payload.College}). Your registration for <b>${selectedEvent.Title}</b> has been saved!
+                `;
+            } catch (err) {
+                alert("Error saving registration. Please try again.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Confirm Seat →";
+            }
         }
+
+        loadEventDetails();
     </script>
 
 </body>
