@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .details-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #1746a2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .event-details-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .event-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #eef2f8;
+        }
+
+        .event-category {
+            display: inline-block;
+            background: #e8efff;
+            color: #1746a2;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .event-info h1 {
+            font-size: 32px;
+            margin: 18px 0;
+            color: #17233c;
+        }
+
+        .event-description {
+            color: #667085;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f5;
+            color: #344054;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #17233c;
+            margin-bottom: 5px;
+        }
+
+        .register-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #1746a2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #10377f;
+        }
+
+        .not-found {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .event-details-card {
+                grid-template-columns: 1fr;
+            }
+
+            .event-poster {
+                height: 230px;
+            }
+
+            .event-info h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="details-container">
+        <a href="index.html" class="back-link">← Back to Events</a>
+
+        <div id="eventDetails">
+            <p>Loading event details...</p>
+        </div>
+    </main>
+
+    <script src="js/events.js"></script>
+
+    <script>
+        const eventId = new URLSearchParams(window.location.search).get("id");
+        const selectedEvent = events.find(event => String(event.id) === eventId);
+
+        const detailsContainer = document.getElementById("eventDetails");
+
+        if (selectedEvent) {
+            detailsContainer.innerHTML = `
+                <div class="event-details-card">
+
+                    <div>
+                        <img
+                            src="${selectedEvent.image}"
+                            alt="${selectedEvent.title}"
+                            class="event-poster"
+                        >
+                    </div>
+
+                    <div class="event-info">
+                        <span class="event-category">
+                            ${selectedEvent.category}
+                        </span>
+
+                        <h1>${selectedEvent.title}</h1>
+
+                        <p class="event-description">
+                            Explore this exciting event through CampusConnect.
+                            Get more information about the event and stay updated
+                            with upcoming college activities.
+                        </p>
+
+                        <div class="info-item">
+                            <strong>🏫 Organised By</strong>
+                            ${selectedEvent.college}
+                        </div>
+
+                        <div class="info-item">
+                            <strong>📅 Event Date</strong>
+                            ${selectedEvent.date}
+                        </div>
+
+                        <div class="info-item">
+                            <strong>💰 Registration Fee</strong>
+                            ${selectedEvent.price}
+                        </div>
+
+                        <div class="info-item">
+                            <strong>📍 Venue</strong>
+                            ${selectedEvent.college}
+                        </div>
+
+                        <button class="register-btn" onclick="registerEvent()">
+                            Register Now
+                        </button>
+                    </div>
+
+                </div>
+            `;
+        } else {
+            detailsContainer.innerHTML = `
+                <div class="not-found">
+                    <h2>Event Not Found</h2>
+                    <p>The event you're looking for may not exist.</p>
+                    <a href="index.html">Go Back to Home</a>
+                </div>
+            `;
+        }
+
+        function registerEvent() {
+            alert("Registration feature will be available soon!");
+        }
+    </script>
+
+</body>
+</html>
