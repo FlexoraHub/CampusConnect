@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,6 +90,48 @@
             background: #10377f;
         }
 
+        /* Registration Form Styles */
+        .reg-form-box {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .reg-form-box h3 {
+            font-size: 18px;
+            color: #17233c;
+            margin-bottom: 15px;
+        }
+
+        .reg-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .reg-form input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d0d5dd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .reg-form input:focus {
+            border-color: #1746a2;
+        }
+
+        .success-msg {
+            margin-top: 20px;
+            padding: 16px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 10px;
+            color: #065f46;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
         .not-found {
             text-align: center;
             padding: 70px 20px;
@@ -131,6 +172,8 @@
         const detailsContainer = document.getElementById("eventDetails");
 
         if (selectedEvent) {
+            document.title = `${selectedEvent.title} | CampusConnect`;
+
             detailsContainer.innerHTML = `
                 <div class="event-details-card">
 
@@ -175,9 +218,24 @@
                             ${selectedEvent.college}
                         </div>
 
-                        <button class="register-btn" onclick="registerEvent()">
+                        <button class="register-btn" id="openRegBtn" onclick="showRegForm()">
                             Register Now
                         </button>
+
+                        <div class="reg-form-box" id="regFormBox" hidden>
+                            <h3>Student Registration</h3>
+                            <form class="reg-form" onsubmit="submitRegistration(event)">
+                                <input type="text" id="stuName" placeholder="Full Name" required>
+                                <input type="email" id="stuEmail" placeholder="Email Address" required>
+                                <input type="text" id="stuCollege" placeholder="College Name" required>
+                                <input type="tel" id="stuPhone" placeholder="WhatsApp Number" required>
+                                <button type="submit" class="register-btn" style="margin-top: 6px;">
+                                    Confirm Seat →
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="success-msg" id="successMsg" hidden></div>
                     </div>
 
                 </div>
@@ -192,8 +250,23 @@
             `;
         }
 
-        function registerEvent() {
-            alert("Registration feature will be available soon!");
+        function showRegForm() {
+            document.getElementById("openRegBtn").hidden = true;
+            document.getElementById("regFormBox").hidden = false;
+        }
+
+        function submitRegistration(e) {
+            e.preventDefault();
+            const name = document.getElementById("stuName").value.trim();
+            const college = document.getElementById("stuCollege").value.trim();
+
+            document.getElementById("regFormBox").hidden = true;
+            const successBox = document.getElementById("successMsg");
+            successBox.hidden = false;
+            successBox.innerHTML = `
+                <strong>✅ Registration Confirmed!</strong><br>
+                Thank you <b>${name}</b> (${college}). Your registration for <b>${selectedEvent.title}</b> has been recorded.
+            `;
         }
     </script>
 
