@@ -104,6 +104,9 @@
                             <label class="field-label" for="evPrice">Registration Fee *</label>
                             <input type="text" id="evPrice" class="admin-input" placeholder="e.g. Free or ₹200" required>
 
+                            <label class="field-label" for="evFormLink">Enter your Google Form link</label>
+                            <input type="url" id="evFormLink" class="admin-input" placeholder="https://forms.gle/... (optional)">
+
                             <label class="field-label" for="evImageFile">Banner Image (Required) *</label>
                             <div class="upload-box" onclick="document.getElementById('evImageFile').click()">
                                 <p id="uploadText" style="font-size: 13px; color: var(--muted); margin: 0;">
@@ -184,7 +187,7 @@
             location.reload();
         }
 
-        // IMAGE UPLOAD & AUTO-COMPRESS FOR GOOGLE SHEETS CELL LIMIT
+        // IMAGE UPLOAD & AUTO-COMPRESS
         document.getElementById("evImageFile").addEventListener("change", function (e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -201,8 +204,6 @@
 
                     const ctx = canvas.getContext("2d");
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                    // Compress to compact JPEG so it fits cleanly inside a single Google Sheet cell
                     compressedBannerData = canvas.toDataURL("image/jpeg", 0.65);
 
                     const preview = document.getElementById("imgPreview");
@@ -215,11 +216,11 @@
             reader.readAsDataURL(file);
         });
 
-        // FORMAT YYYY-MM-DD TO "January 10, 2027"
         function formatReadableDate(isoDate) {
             if (!isoDate) return "";
-            const [year, month, day] = isoDate.split("-");
-            const dateObj = new Date(Number(year), Number(month) - 1, Number(day));
+            if (!String(isoDate).includes("-")) return isoDate;
+            const dateObj = new Date(isoDate);
+            if (isNaN(dateObj.getTime())) return isoDate;
             return dateObj.toLocaleDateString("en-US", {
                 month: "long",
                 day: "numeric",
@@ -237,11 +238,12 @@
             currentEvents.forEach(ev => {
                 const row = document.createElement("div");
                 row.className = "admin-event-item";
+                const formTag = ev.FormLink ? ` • 🔗 Google Form` : "";
                 row.innerHTML = `
                     <div>
                         <strong style="color: var(--navy); font-size: 15px;">${ev.Title}</strong>
                         <p style="color: var(--muted); font-size: 12px; margin-top: 3px;">
-                            ${ev.Category} • ${ev.College} • ${ev.Date}
+                            ${ev.Category} • ${ev.College} • ${formatReadableDate(ev.Date)}${formTag}
                         </p>
                     </div>
                     <button class="delete-btn" onclick="deleteEvent('${ev.id}')">Delete</button>
@@ -297,6 +299,7 @@
                 College: document.getElementById("evCollege").value.trim(),
                 Date: formatReadableDate(rawDate),
                 Price: document.getElementById("evPrice").value.trim(),
+                FormLink: document.getElementById("evFormLink").value.trim(),
                 Image: compressedBannerData
             };
 
@@ -317,7 +320,7 @@
                 alert("Error adding event.");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Publish to Google Sheet →";
+                btn.textContent = "Publish to Events →";
             }
         });
 
