@@ -1,8 +1,5 @@
-
-// CAMPUSCONNECT - SAMPLE EVENT DATA
-
-const events = [
-
+// CAMPUSCONNECT - EVENT DATA & STORAGE SYNC
+const defaultEvents = [
     {
         id: 1,
         title: "PCB Designing Workshop",
@@ -12,7 +9,6 @@ const events = [
         price: "₹200",
         image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=700"
     },
-
     {
         id: 2,
         title: "National Level Hackathon",
@@ -22,7 +18,6 @@ const events = [
         price: "Free",
         image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=700"
     },
-
     {
         id: 3,
         title: "Robotics & IoT Expo",
@@ -32,7 +27,6 @@ const events = [
         price: "₹150",
         image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700"
     },
-
     {
         id: 4,
         title: "Web Development Bootcamp",
@@ -42,7 +36,6 @@ const events = [
         price: "Free",
         image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
     },
-
     {
         id: 5,
         title: "Technical Symposium",
@@ -52,7 +45,6 @@ const events = [
         price: "₹250",
         image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700"
     },
-
     {
         id: 6,
         title: "College Cultural Fest",
@@ -62,5 +54,11 @@ const events = [
         price: "Free",
         image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700"
     }
-
 ];
+
+function getAllEvents() {
+    const stored = localStorage.getItem("cc_events");
+    return stored ? JSON.parse(stored) : defaultEvents;
+}
+
+const events = getAllEvents();
